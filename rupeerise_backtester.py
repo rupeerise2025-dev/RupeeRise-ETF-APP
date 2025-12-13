@@ -20,17 +20,56 @@ st.markdown("""
 
 # --- TICKER MAP (Reliable NSE Tickers) ---
 # We use standard ETF tickers. 
+# --- COMPREHENSIVE NSE ETF LIST ---
+# Grouped by Category for easier finding in the dropdown
 TICKERS = {
-    "Nifty 50 (Core)": "NIFTYBEES.NS",
-    "Nifty Next 50 (Growth)": "JUNIORBEES.NS",
-    "Nifty Bank (Sector)": "BANKBEES.NS",
-    "Nifty IT (Sector)": "ITBEES.NS",
-    "Nifty Alpha 50 (Aggressive)": "ALPHA.NS", # Check availability, fallback to index proxy if needed
-    "Nifty Midcap 150": "MID150BEES.NS",
-    "Gold (Hedge)": "GOLDBEES.NS",
-    "Silver (Hedge)": "SILVERBEES.NS",
-    "Nasdaq 100 (US Tech)": "MON100.NS",
-    "Liquid BeES (Cash)": "LIQUIDBEES.NS"
+    # --- EQUITY: BROAD MARKET ---
+    "Nifty 50 (Nippon)": "NIFTYBEES.NS",
+    "Nifty Next 50 (JuniorBees)": "JUNIORBEES.NS",
+    "Nifty Midcap 150 (Nippon)": "MID150BEES.NS",
+    "Nifty Smallcap 250 (Motilal)": "MOLOTUS.NS",  # Verify liquidity, or use valid proxy
+    "Sensex (SBI)": "SETFNN50.NS",
+    
+    # --- EQUITY: SECTORAL ---
+    "Bank Nifty (Nippon)": "BANKBEES.NS",
+    "PSU Bank (Nippon)": "PSUBNKBEES.NS",
+    "Private Bank (SBI)": "SETFPRIVBK.NS",
+    "IT Sector (Nippon)": "ITBEES.NS",
+    "Pharma (Nippon)": "PHARMABEES.NS",
+    "Auto (Nippon)": "AUTOBEES.NS",
+    "FMCG (Nippon)": "FMCGIETF.NS",
+    "Infra (Nippon)": "INFRABEES.NS",
+    "Consumption (Nippon)": "CONSUMBEES.NS",
+    "Realty (Kotak)": "KOTAKREAL.NS",
+    
+    # --- SMART BETA / FACTOR ---
+    "Nifty 200 Momentum 30 (Nippon)": "MOMENTUM30.NS", # Check ticker availability in yfinance often
+    "Nifty Alpha 50 (Kotak)": "ALPHA.NS",
+    "Nifty Low Vol 30 (ICICI)": "LOWVOL1.NS",
+    "Nifty Value 20 (Nippon)": "NV20BEES.NS",
+    "Nifty Quality (SBI)": "SETFQUALITY.NS",
+    "Dividend Opportunities (Tata)": "TATAETFDIV.NS",
+    
+    # --- COMMODITIES ---
+    "Gold (Nippon)": "GOLDBEES.NS",
+    "Silver (Nippon)": "SILVERBEES.NS",
+    
+    # --- INTERNATIONAL ---
+    "Nasdaq 100 (Motilal)": "MON100.NS",
+    "NYSE FANG+ (Mirae)": "MAFANG.NS",
+    "Hang Seng Tech (Mirae)": "MAHKTECH.NS",
+    
+    # --- DEBT / FIXED INCOME ---
+    "Liquid Cash (Nippon)": "LIQUIDBEES.NS",
+    "G-Sec 10 Year (Nippon)": "GSEC10YEAR.NS",
+    "CPSE Bond Plus SDL (Nippon)": "CPSEBOND.NS",
+    "Bharat Bond 2030 (Edelweiss)": "EBBETF0430.NS",
+    "Bharat Bond 2031 (Edelweiss)": "EBBETF0431.NS",
+    
+    # --- THEMATIC / OTHERS ---
+    "CPSE ETF (Govt Companies)": "CPSEETF.NS",
+    "Bharat 22 ETF": "ICICIB22.NS",
+    "Shariah Liquid (Tata)": "TATAETFSHA.NS",
 }
 
 # --- HELPER FUNCTIONS ---
