@@ -22,54 +22,68 @@ st.markdown("""
 # We use standard ETF tickers. 
 # --- COMPREHENSIVE NSE ETF LIST ---
 # Grouped by Category for easier finding in the dropdown
+# --- MASTER NSE ETF LIST (Updated for RupeeRise) ---
+# Format: "Display Name" : "Yahoo_Ticker.NS"
 TICKERS = {
-    # --- EQUITY: BROAD MARKET ---
+    # --- 1. EQUITY: MARKET CAP (The Core) ---
     "Nifty 50 (Nippon)": "NIFTYBEES.NS",
     "Nifty Next 50 (JuniorBees)": "JUNIORBEES.NS",
-    "Nifty Midcap 150 (Nippon)": "MID150BEES.NS",
-    "Nifty Smallcap 250 (Motilal)": "MOLOTUS.NS",  # Verify liquidity, or use valid proxy
     "Sensex (SBI)": "SETFNN50.NS",
+    "Nifty Midcap 150 (Nippon)": "MID150BEES.NS",
+    "Nifty Midcap 100 (Motilal)": "MOM100.NS",
+    "Nifty Smallcap 250 (Motilal)": "MOLOTUS.NS",
+    "Nifty Total Market (Nippon)": "NIFTYTOTAL.NS", # Very new, tracks 750 stocks
     
-    # --- EQUITY: SECTORAL ---
+    # --- 2. SECTORAL: HEALTH & PHARMA ---
+    "Healthcare (ICICI) - Hospitals/Diagnostics": "ICICIPHARM.NS", # Tracks Nifty Healthcare
+    "Pharma (Nippon) - Drug Makers": "PHARMABEES.NS",
+    
+    # --- 3. SECTORAL: BANKS & FINANCE ---
     "Bank Nifty (Nippon)": "BANKBEES.NS",
-    "PSU Bank (Nippon)": "PSUBNKBEES.NS",
     "Private Bank (SBI)": "SETFPRIVBK.NS",
-    "IT Sector (Nippon)": "ITBEES.NS",
-    "Pharma (Nippon)": "PHARMABEES.NS",
+    "PSU Bank (Nippon)": "PSUBNKBEES.NS",
+    "Nifty Financial Services (Kotak)": "KOTAKBKETF.NS", 
+    
+    # --- 4. SECTORAL: OTHERS ---
+    "IT Tech (Nippon)": "ITBEES.NS",
     "Auto (Nippon)": "AUTOBEES.NS",
     "FMCG (Nippon)": "FMCGIETF.NS",
+    "Metal (ICICI)": "ICICIMETAL.NS",
     "Infra (Nippon)": "INFRABEES.NS",
-    "Consumption (Nippon)": "CONSUMBEES.NS",
     "Realty (Kotak)": "KOTAKREAL.NS",
     
-    # --- SMART BETA / FACTOR ---
-    "Nifty 200 Momentum 30 (Nippon)": "MOMENTUM30.NS", # Check ticker availability in yfinance often
-    "Nifty Alpha 50 (Kotak)": "ALPHA.NS",
-    "Nifty Low Vol 30 (ICICI)": "LOWVOL1.NS",
-    "Nifty Value 20 (Nippon)": "NV20BEES.NS",
-    "Nifty Quality (SBI)": "SETFQUALITY.NS",
+    # --- 5. THEMATIC (Niche Growth) ---
+    "India Consumption (Nippon)": "CONSUMBEES.NS",
+    "MNC Companies (Kotak)": "KOTAKMNC.NS",
+    "India Digital (Tata)": "TATADIGITL.NS",
+    "Services Sector (HDFC)": "HDFCSER.NS",
+    "ESG (Mirae Asset)": "ESG.NS",
+    "CPSE (Govt PSUs)": "CPSEETF.NS",
+    "Bharat 22 (Govt Divestment)": "ICICIB22.NS",
+    
+    # --- 6. SMART BETA (Factors) ---
+    "Momentum 30 (Nippon)": "MOMENTUM30.NS",
+    "Alpha 50 (Kotak)": "ALPHA.NS",
+    "Low Volatility 30 (ICICI)": "LOWVOL1.NS",
+    "Quality 50 (SBI)": "SETFQUALITY.NS",
+    "Value 20 (Nippon)": "NV20BEES.NS",
     "Dividend Opportunities (Tata)": "TATAETFDIV.NS",
     
-    # --- COMMODITIES ---
-    "Gold (Nippon)": "GOLDBEES.NS",
-    "Silver (Nippon)": "SILVERBEES.NS",
-    
-    # --- INTERNATIONAL ---
+    # --- 7. GLOBAL (International) ---
     "Nasdaq 100 (Motilal)": "MON100.NS",
     "NYSE FANG+ (Mirae)": "MAFANG.NS",
     "Hang Seng Tech (Mirae)": "MAHKTECH.NS",
+    "S&P 500 Top 50 (Mirae)": "MASPTOP50.NS",
     
-    # --- DEBT / FIXED INCOME ---
+    # --- 8. COMMODITIES (Hedges) ---
+    "Gold (Nippon)": "GOLDBEES.NS",
+    "Silver (Nippon)": "SILVERBEES.NS",
+    
+    # --- 9. DEBT & CASH (Safety) ---
     "Liquid Cash (Nippon)": "LIQUIDBEES.NS",
     "G-Sec 10 Year (Nippon)": "GSEC10YEAR.NS",
-    "CPSE Bond Plus SDL (Nippon)": "CPSEBOND.NS",
     "Bharat Bond 2030 (Edelweiss)": "EBBETF0430.NS",
-    "Bharat Bond 2031 (Edelweiss)": "EBBETF0431.NS",
-    
-    # --- THEMATIC / OTHERS ---
-    "CPSE ETF (Govt Companies)": "CPSEETF.NS",
-    "Bharat 22 ETF": "ICICIB22.NS",
-    "Shariah Liquid (Tata)": "TATAETFSHA.NS",
+    "SDL State Debt (Nippon)": "SDL26BEES.NS",
 }
 
 # --- HELPER FUNCTIONS ---
@@ -113,9 +127,9 @@ st.sidebar.header("🛠 Build Your Portfolio")
 selected_assets = st.sidebar.multiselect(
     "Select ETFs",
     options=list(TICKERS.keys()),
-    default=["Nifty 50 (Nippon)", "Gold (Nippon)"]  # Updated names
+    # Make sure these strings exist in the NEW list above!
+    default=["Nifty 50 (Nippon)", "Gold (Nippon)"] 
 )
-
 # 2. Assign Weights
 weights = {}
 st.sidebar.subheader("Assign Allocations (%)")
