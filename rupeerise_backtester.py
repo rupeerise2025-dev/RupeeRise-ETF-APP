@@ -13,124 +13,129 @@ st.markdown("""
 <style>
     .main-header {font-size: 30px; font-weight: bold; color: #1f77b4;}
     .stat-card {background-color: #f0f2f6; padding: 15px; border-radius: 10px; text-align: center;}
-    .stat-val {font-size: 24px; font-weight: bold; color: #333;}
-    .stat-label {font-size: 14px; color: #666;}
+    .expert-box {background-color: #e8f4f8; border-left: 5px solid #1f77b4; padding: 20px; border-radius: 5px; margin-top: 20px;}
+    .alert-box {background-color: #fdf0d5; border-left: 5px solid #ffa500; padding: 15px; border-radius: 5px; margin-top: 10px;}
 </style>
 """, unsafe_allow_html=True)
 
-# --- TICKER MAP (Reliable NSE Tickers) ---
-# We use standard ETF tickers. 
-# --- COMPREHENSIVE NSE ETF LIST ---
-# Grouped by Category for easier finding in the dropdown
-# --- MASTER NSE ETF LIST (Updated for RupeeRise) ---
-# Format: "Display Name" : "Yahoo_Ticker.NS"
+# --- MASTER NSE ETF LIST (Updated) ---
 TICKERS = {
-    # --- 1. EQUITY: MARKET CAP (The Core) ---
+    # 1. EQUITY: MARKET CAP
     "Nifty 50 (Nippon)": "NIFTYBEES.NS",
     "Nifty Next 50 (JuniorBees)": "JUNIORBEES.NS",
-    "Sensex (SBI)": "SETFNN50.NS",
     "Nifty Midcap 150 (Nippon)": "MID150BEES.NS",
-    "Nifty Midcap 100 (Motilal)": "MOM100.NS",
     "Nifty Smallcap 250 (Motilal)": "MOLOTUS.NS",
-    "Nifty Total Market (Nippon)": "NIFTYTOTAL.NS", # Very new, tracks 750 stocks
+    "Nifty Total Market (Nippon)": "NIFTYTOTAL.NS",
     
-    # --- 2. SECTORAL: HEALTH & PHARMA ---
-    "Healthcare (ICICI) - Hospitals/Diagnostics": "ICICIPHARM.NS", # Tracks Nifty Healthcare
-    "Pharma (Nippon) - Drug Makers": "PHARMABEES.NS",
-    
-    # --- 3. SECTORAL: BANKS & FINANCE ---
+    # 2. SECTORAL
     "Bank Nifty (Nippon)": "BANKBEES.NS",
     "Private Bank (SBI)": "SETFPRIVBK.NS",
     "PSU Bank (Nippon)": "PSUBNKBEES.NS",
-    "Nifty Financial Services (Kotak)": "KOTAKBKETF.NS", 
-    
-    # --- 4. SECTORAL: OTHERS ---
     "IT Tech (Nippon)": "ITBEES.NS",
+    "Pharma (Nippon)": "PHARMABEES.NS",
+    "Healthcare (ICICI)": "ICICIPHARM.NS",
     "Auto (Nippon)": "AUTOBEES.NS",
     "FMCG (Nippon)": "FMCGIETF.NS",
     "Metal (ICICI)": "ICICIMETAL.NS",
-    "Infra (Nippon)": "INFRABEES.NS",
-    "Realty (Kotak)": "KOTAKREAL.NS",
     
-    # --- 5. THEMATIC (Niche Growth) ---
+    # 3. THEMATIC / SMART BETA
     "India Consumption (Nippon)": "CONSUMBEES.NS",
-    "MNC Companies (Kotak)": "KOTAKMNC.NS",
     "India Digital (Tata)": "TATADIGITL.NS",
-    "Services Sector (HDFC)": "HDFCSER.NS",
-    "ESG (Mirae Asset)": "ESG.NS",
-    "CPSE (Govt PSUs)": "CPSEETF.NS",
-    "Bharat 22 (Govt Divestment)": "ICICIB22.NS",
-    
-    # --- 6. SMART BETA (Factors) ---
     "Momentum 30 (Nippon)": "MOMENTUM30.NS",
     "Alpha 50 (Kotak)": "ALPHA.NS",
     "Low Volatility 30 (ICICI)": "LOWVOL1.NS",
     "Quality 50 (SBI)": "SETFQUALITY.NS",
-    "Value 20 (Nippon)": "NV20BEES.NS",
-    "Dividend Opportunities (Tata)": "TATAETFDIV.NS",
+    "CPSE (Govt PSUs)": "CPSEETF.NS",
     
-    # --- 7. GLOBAL (International) ---
+    # 4. GLOBAL
     "Nasdaq 100 (Motilal)": "MON100.NS",
     "NYSE FANG+ (Mirae)": "MAFANG.NS",
     "Hang Seng Tech (Mirae)": "MAHKTECH.NS",
-    "S&P 500 Top 50 (Mirae)": "MASPTOP50.NS",
     
-    # --- 8. COMMODITIES (Hedges) ---
+    # 5. COMMODITIES / DEBT
     "Gold (Nippon)": "GOLDBEES.NS",
     "Silver (Nippon)": "SILVERBEES.NS",
-    
-    # --- 9. DEBT & CASH (Safety) ---
     "Liquid Cash (Nippon)": "LIQUIDBEES.NS",
     "G-Sec 10 Year (Nippon)": "GSEC10YEAR.NS",
-    "Bharat Bond 2030 (Edelweiss)": "EBBETF0430.NS",
-    "SDL State Debt (Nippon)": "SDL26BEES.NS",
 }
+
+# --- AI EXPERT LOGIC MODULE ---
+def generate_ai_feedback(cagr, vol, sharpe, drawdown, allocation_names):
+    """
+    Analyzes portfolio metrics and generates professional commentary.
+    """
+    feedback = []
+    modifications = []
+    score = 10
+    
+    # 1. Analyze Returns (CAGR)
+    if cagr < 0.10:
+        feedback.append(f"⚠️ **Low Growth Potential:** Your CAGR is only {cagr*100:.1f}%. This barely beats inflation + taxation.")
+        modifications.append("Consider adding 'Nifty Midcap 150' or 'Momentum 30' to boost growth.")
+        score -= 2
+    elif cagr > 0.20:
+        feedback.append(f"🚀 **High Growth Engine:** Excellent annualized returns of {cagr*100:.1f}%.")
+    
+    # 2. Analyze Risk (Drawdown)
+    if abs(drawdown) > 0.25:
+        feedback.append(f"🛑 **High Crash Risk:** This portfolio fell by {drawdown*100:.1f}% in the past. This is too volatile for conservative investors.")
+        modifications.append("Urgent: Add 'Gold (Nippon)' or 'Liquid Cash' (at least 20%) to cushion the falls.")
+        score -= 3
+    
+    # 3. Analyze Efficiency (Sharpe Ratio)
+    if sharpe < 0.7:
+        feedback.append("📉 **Inefficient Risk/Reward:** You are taking too much risk for too little return (Sharpe < 0.7).")
+        score -= 2
+    elif sharpe > 1.0:
+        feedback.append("✅ **Efficient Portfolio:** You are generating excellent returns per unit of risk.")
+    
+    # 4. Diversification Check (The "Gold" Rule)
+    has_gold = any("Gold" in name or "Silver" in name for name in allocation_names)
+    has_debt = any("Liquid" in name or "G-Sec" in name for name in allocation_names)
+    
+    if not has_gold and abs(drawdown) > 0.15:
+        feedback.append("🛡️ **Missing Hedge:** You have no Precious Metals.")
+        modifications.append("Adding 10-15% 'Gold (Nippon)' typically reduces max drawdown without killing returns.")
+        score -= 1
+        
+    if not has_debt and abs(drawdown) > 0.20:
+        modifications.append("Consider parking 10% in 'Liquid Cash' or 'G-Sec' to buy dips during crashes.")
+
+    return feedback, modifications, score
 
 # --- HELPER FUNCTIONS ---
 def fetch_data(tickers, period_years):
-    """Fetches historical adjusted close prices."""
     start_date = (datetime.now() - timedelta(days=period_years*365)).strftime('%Y-%m-%d')
-    data = yf.download(tickers, start=start_date, progress=False)['Close']
+    # Validating if tickers exist to prevent download errors
+    valid_tickers = [t for t in tickers if t]
+    data = yf.download(valid_tickers, start=start_date, progress=False)['Close']
     return data
 
 def calculate_metrics(daily_returns):
-    """Calculates CAGR, Volatility, Sharpe, Drawdown."""
-    # CAGR
     total_return = (1 + daily_returns).prod() - 1
     days = len(daily_returns)
     cagr = (1 + total_return) ** (252 / days) - 1
-    
-    # Volatility (Annualized)
     volatility = daily_returns.std() * np.sqrt(252)
-    
-    # Sharpe Ratio (Assuming 6% Risk Free Rate)
     rf = 0.06
-    sharpe = (cagr - rf) / volatility
-    
-    # Max Drawdown
+    sharpe = (cagr - rf) / volatility if volatility != 0 else 0
     cumulative_returns = (1 + daily_returns).cumprod()
     peak = cumulative_returns.cummax()
     drawdown = (cumulative_returns - peak) / peak
     max_drawdown = drawdown.min()
-    
     return cagr, volatility, sharpe, max_drawdown
 
 # --- MAIN APP ---
-st.markdown('<div class="main-header">🚀 RupeeRise Portfolio Backtester</div>', unsafe_allow_html=True)
-st.markdown("Design your ETF portfolio and test it against historical data.")
+st.markdown('<div class="main-header">🚀 RupeeRise Backtesting Tool</div>', unsafe_allow_html=True)
+st.markdown("Design your ETF portfolio and get **AI Expert Analysis** instantly.")
 
-# --- SIDEBAR: PORTFOLIO BUILDER ---
+# --- SIDEBAR ---
 st.sidebar.header("🛠 Build Your Portfolio")
-
-# 1. Select Assets
-# NOTE: The 'default' names must MATCH the keys in the TICKERS dictionary exactly.
 selected_assets = st.sidebar.multiselect(
     "Select ETFs",
     options=list(TICKERS.keys()),
-    # Make sure these strings exist in the NEW list above!
-    default=["Nifty 50 (Nippon)", "Gold (Nippon)"] 
+    default=["Nifty 50 (Nippon)", "Gold (Nippon)"]
 )
-# 2. Assign Weights
+
 weights = {}
 st.sidebar.subheader("Assign Allocations (%)")
 total_weight = 0
@@ -141,108 +146,78 @@ for asset in selected_assets:
     total_weight += w
 
 if total_weight != 100:
-    st.sidebar.error(f"Total Allocation must be 100%. Current: {total_weight}%")
+    st.sidebar.error(f"Total: {total_weight}%. Must be 100%.")
 else:
-    st.sidebar.success("Allocation Verified: 100%")
+    st.sidebar.success("Allocation: 100%")
 
-# 3. Select Timeframe
 period = st.sidebar.radio("Backtest Period", [3, 5], format_func=lambda x: f"{x} Years")
 initial_capital = st.sidebar.number_input("Initial Investment (₹)", value=100000, step=10000)
 
-# --- RUN BACKTEST ---
-if st.sidebar.button("Run Backtest ⚡", type="primary"):
+# --- RUN BUTTON ---
+if st.sidebar.button("Run Analysis ⚡", type="primary"):
     if total_weight == 100 and selected_assets:
-        with st.spinner("Fetching historical data and simulating returns..."):
-            
-            # 1. Fetch Data
+        with st.spinner("Running AI Analysis..."):
             selected_tickers = [TICKERS[a] for a in selected_assets]
-            # Add Benchmark (Nifty 50)
-            all_tickers = selected_tickers + ["NIFTYBEES.NS"] 
+            all_tickers = selected_tickers + ["NIFTYBEES.NS"]
             
             df = fetch_data(all_tickers, period)
-            
-            # Clean Data (Drop NaNs)
             df.dropna(inplace=True)
             
             if df.empty:
-                st.error("Not enough historical data for these ETFs. Try a shorter period (some ETFs are new).")
+                st.error("Not enough data. Try a shorter period (3 Years).")
             else:
-                # 2. Normalize to 100 (Rebased)
+                # Math Logic
                 normalized = df / df.iloc[0] * 100
-                
-                # 3. Calculate Portfolio Value (Daily Rebalancing Assumption for Index-like behavior)
-                # Weighted Sum of the normalized prices (Simulates Buy & Hold of fixed qty roughly)
-                # Ideally, we calculate daily weighted returns.
-                
                 pct_change = df.pct_change().dropna()
-                
-                # Portfolio Daily Returns
                 portfolio_returns = pct_change[selected_tickers].dot(pd.Series(weights))
                 benchmark_returns = pct_change["NIFTYBEES.NS"]
                 
-                # Wealth Index (Growth of Initial Capital)
                 portfolio_equity = initial_capital * (1 + portfolio_returns).cumprod()
                 benchmark_equity = initial_capital * (1 + benchmark_returns).cumprod()
                 
-                # Metrics
                 p_cagr, p_vol, p_sharpe, p_dd = calculate_metrics(portfolio_returns)
                 b_cagr, b_vol, b_sharpe, b_dd = calculate_metrics(benchmark_returns)
                 
-                # --- DISPLAY RESULTS ---
+                # --- AI FEEDBACK GENERATION ---
+                feedback, mods, score = generate_ai_feedback(p_cagr, p_vol, p_sharpe, p_dd, selected_assets)
                 
-                # A. Summary Cards
-                st.subheader("📊 Performance Summary")
-                c1, c2, c3, c4 = st.columns(4)
+                # --- RESULTS DISPLAY ---
                 
-                # Helper for color
-                def get_color(val, benchmark_val, inverse=False):
-                    if inverse:
-                        return "green" if val > benchmark_val else "red" # For Drawdown (Logic flipped below)
-                    return "green" if val > benchmark_val else "red"
-
-                with c1:
-                    st.metric("Final Value", f"₹{portfolio_equity.iloc[-1]:,.0f}", 
-                              delta=f"{(portfolio_equity.iloc[-1] - initial_capital):,.0f} Profit")
-                with c2:
-                    st.metric("CAGR (Annual Return)", f"{p_cagr*100:.2f}%", 
-                              delta=f"{(p_cagr-b_cagr)*100:.2f}% vs Nifty")
-                with c3:
-                    st.metric("Max Drawdown (Risk)", f"{p_dd*100:.2f}%", 
-                              delta=f"{(p_dd-b_dd)*100:.2f}% vs Nifty", delta_color="inverse")
-                with c4:
-                    st.metric("Sharpe Ratio", f"{p_sharpe:.2f}", 
-                              help="Higher is better. >1 is good.")
-
-                # B. The Chart
-                st.subheader("📈 Wealth Growth Curve")
-                fig = go.Figure()
-                fig.add_trace(go.Scatter(x=portfolio_equity.index, y=portfolio_equity, mode='lines', name='RupeeRise Strategy', line=dict(color='green', width=2)))
-                fig.add_trace(go.Scatter(x=benchmark_equity.index, y=benchmark_equity, mode='lines', name='Nifty 50 Benchmark', line=dict(color='gray', dash='dot')))
+                # 1. AI Expert View Section (The New Feature)
+                st.subheader("🤖 RupeeRise AI Expert View")
                 
-                fig.update_layout(
-                    title=f"Growth of ₹{initial_capital:,} over {period} Years",
-                    xaxis_title="Date",
-                    yaxis_title="Portfolio Value (₹)",
-                    hovermode="x unified",
-                    height=500
-                )
-                st.plotly_chart(fig, use_container_width=True)
-                
-                # C. Drawdown Chart
-                with st.expander("See Risk Analysis (Drawdown Chart)"):
-                    # Calculate drawdowns series
-                    p_cum = (1 + portfolio_returns).cumprod()
-                    p_peak = p_cum.cummax()
-                    p_drawdown = (p_cum - p_peak) / p_peak
+                with st.container():
+                    col_ai1, col_ai2 = st.columns([2, 1])
                     
-                    fig_dd = go.Figure()
-                    fig_dd.add_trace(go.Scatter(x=p_drawdown.index, y=p_drawdown*100, fill='tozeroy', line=dict(color='red'), name='Drawdown %'))
-                    fig_dd.update_layout(title="Portfolio Drawdown (How much it fell from peak)", yaxis_title="Percentage (%)")
-                    st.plotly_chart(fig_dd, use_container_width=True)
+                    with col_ai1:
+                        st.markdown(f"**Portfolio Score:** {score}/10")
+                        # Visual Progress Bar for Score
+                        st.progress(score/10)
+                        
+                        st.markdown("#### 📝 Analysis")
+                        for item in feedback:
+                            st.write(f"- {item}")
+                            
+                        if mods:
+                            st.markdown('<div class="alert-box"><strong>💡 Suggested Modifications:</strong><br>' + "<br>".join([f"• {m}" for m in mods]) + '</div>', unsafe_allow_html=True)
+                        else:
+                            st.success("🌟 This portfolio looks robust! No major modifications needed.")
+
+                    with col_ai2:
+                        st.markdown("#### 📊 Key Stats")
+                        st.metric("CAGR", f"{p_cagr*100:.1f}%")
+                        st.metric("Max Drawdown", f"{p_dd*100:.1f}%", delta_color="inverse")
+                        st.metric("Sharpe Ratio", f"{p_sharpe:.2f}")
+
+                st.divider()
+
+                # 2. Charts
+                st.subheader("📈 Visual Performance")
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=portfolio_equity.index, y=portfolio_equity, mode='lines', name='Your Portfolio', line=dict(color='green', width=2)))
+                fig.add_trace(go.Scatter(x=benchmark_equity.index, y=benchmark_equity, mode='lines', name='Nifty 50 Benchmark', line=dict(color='gray', dash='dot')))
+                fig.update_layout(height=450, hovermode="x unified")
+                st.plotly_chart(fig, use_container_width=True)
 
     else:
         st.warning("Please ensure Total Allocation is 100%.")
-
-# --- FOOTER ---
-st.markdown("---")
-st.caption("Disclaimer: Past performance is not indicative of future results. Data provided by Yahoo Finance.")
