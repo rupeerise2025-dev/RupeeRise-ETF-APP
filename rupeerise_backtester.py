@@ -109,10 +109,11 @@ st.markdown("Design your ETF portfolio and test it against historical data.")
 st.sidebar.header("🛠 Build Your Portfolio")
 
 # 1. Select Assets
+# NOTE: The 'default' names must MATCH the keys in the TICKERS dictionary exactly.
 selected_assets = st.sidebar.multiselect(
     "Select ETFs",
     options=list(TICKERS.keys()),
-    default=["Nifty 50 (Core)", "Gold (Hedge)"]
+    default=["Nifty 50 (Nippon)", "Gold (Nippon)"]  # Updated names
 )
 
 # 2. Assign Weights
